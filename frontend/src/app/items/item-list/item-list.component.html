@@ -1,0 +1,50 @@
+<div class="container">
+  <h1>Item List</h1>
+
+  <div class="add-row">
+    <mat-form-field appearance="outline" data-testid="add-input">
+      <mat-label>New item</mat-label>
+      <input matInput [formControl]="addControl" placeholder="Item description" (keyup.enter)="add()" />
+    </mat-form-field>
+    <button mat-raised-button color="primary" data-testid="add-button"
+            [disabled]="loading || !addControl.value?.trim()"
+            (click)="add()">
+      Add
+    </button>
+  </div>
+
+  <mat-form-field appearance="outline" data-testid="search-input">
+    <mat-label>Search</mat-label>
+    <input matInput [formControl]="searchControl" placeholder="Filter items" />
+  </mat-form-field>
+
+  <mat-table [dataSource]="items">
+    <ng-container matColumnDef="description">
+      <mat-header-cell *matHeaderCellDef>Description</mat-header-cell>
+      <mat-cell *matCellDef="let item">{{ item.description }}</mat-cell>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef></mat-header-cell>
+      <mat-cell *matCellDef="let item">
+        <button mat-icon-button color="warn"
+                [attr.data-testid]="'delete-' + item.id"
+                (click)="delete(item.id)"
+                aria-label="Delete item">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+  </mat-table>
+
+  <mat-paginator
+    [length]="totalItems"
+    [pageIndex]="page"
+    [pageSize]="size"
+    [pageSizeOptions]="[10, 20, 50, 100]"
+    (page)="onPage($event)">
+  </mat-paginator>
+</div>
